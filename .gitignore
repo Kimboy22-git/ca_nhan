@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.env*
+.DS_Store
+test-results
+playwright-report
+# Bản sao lưu dữ liệu cá nhân: không bao giờ đưa lên GitHub
+personal-universe-*.json
+giao-dich-*.csv

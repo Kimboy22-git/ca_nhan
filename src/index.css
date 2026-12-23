@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-star: var(--star);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn-soft: var(--warn-soft);
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: 0 24px 60px -12px rgb(16 20 60 / 0.35);
+}
+
+/* Ban ngày */
+:root {
+  color-scheme: light;
+  --bg: #f2f4fb;
+  --surface: #ffffff;
+  --sunken: #e8ecf8;
+  --line: #d8def0;
+  --ink: #151a36;
+  --ink-2: #464e73;
+  --ink-3: #606990;
+  --star: #a86a00;
+  --good: #0b7a54;
+  --warn: #945c00;
+  --bad: #c22f4a;
+  --bad-soft: #fbe7eb;
+  --warn-soft: #fdf0d8;
+  --on-accent: #ffffff;
+  --card-shadow: 0 1px 2px rgb(30 38 90 / 0.05), 0 10px 28px -18px rgb(30 38 90 / 0.28);
+  --life: #3f5be0;
+  --life-2: #7a4fe0;
+  --life-soft: #e6eafd;
+  --money: #0b7a54;
+  --money-2: #4a5578;
+  --money-soft: #ddf3ea;
+  --wonder: #7038d8;
+  --wonder-2: #2b2580;
+  --wonder-soft: #eee6fd;
+}
+/* Ban đêm */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c1029;
+  --surface: #151a3a;
+  --sunken: #0f1431;
+  --line: #2a3160;
+  --ink: #eef0fc;
+  --ink-2: #b9c0e2;
+  --ink-3: #939bc4;
+  --star: #ffc857;
+  --good: #3ccb94;
+  --warn: #ffc857;
+  --bad: #ff8198;
+  --bad-soft: #3a1a35;
+  --warn-soft: #352a2f;
+  --on-accent: #0c1029;
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 16px 32px -24px rgb(0 0 0 / 0.8);
+  --life: #8b9fff;
+  --life-2: #b497ff;
+  --life-soft: #212a5c;
+  --money: #3ccb94;
+  --money-2: #b9c0e2;
+  --money-soft: #163a42;
+  --wonder: #b592ff;
+  --wonder-2: #6f63e8;
+  --wonder-soft: #2c2360;
+}
+:root, [data-app='life'] { --accent: var(--life); --accent-2: var(--life-2); --accent-soft: var(--life-soft); }
+[data-app='money'] { --accent: var(--money); --accent-2: var(--money-2); --accent-soft: var(--money-soft); }
+[data-app='wonder'] { --accent: var(--wonder); --accent-2: var(--wonder-2); --accent-soft: var(--wonder-soft); }
+
+@layer base {
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+  body { @apply bg-bg font-sans text-ink antialiased; font-size: 15px; line-height: 1.6; min-height: 100dvh; overflow-wrap: break-word; }
+  h1, h2, h3 { @apply font-display text-ink; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+  button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary, label:has(input) { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--accent-soft); }
+  /* 16px để Safari trên iPhone không tự phóng to khi chạm vào ô nhập */
+  input, select, textarea { font-size: 16px; }
+  @media (min-width: 768px) { input, select, textarea { font-size: 15px; } }
+  dialog { margin: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@utility control {
+  @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-ink-3 transition-colors;
+  min-height: 44px;
+  &:hover { border-color: var(--ink-3); }
+  &:focus-visible { outline-offset: 0; }
+  &[aria-invalid='true'] { border-color: var(--bad); }
+}
+select.control {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237f88b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+input[type='date'].control, input[type='month'].control, input[type='time'].control { -webkit-appearance: none; appearance: none; text-align: left; }
+
+/* Hộp thoại */
+dialog.sheet { @apply w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-surface p-0 text-ink shadow-pop; max-height: min(88dvh, 760px); }
+dialog.sheet::backdrop { background: rgb(8 11 32 / 0.55); backdrop-filter: blur(3px); }
+@media (max-width: 639px) {
+  dialog.sheet { max-width: none; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px); } }
+dialog.sheet[open] { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Thẻ hai mặt */
+.flip { perspective: 1400px; }
+.flip-inner { position: relative; display: grid; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.flip-inner > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-inner > :last-child { transform: rotateY(180deg); }
+.flip[data-flipped='true'] .flip-inner { transform: rotateY(180deg); }
+
+/* Bầu trời đêm của WonderLab */
+.night { background: radial-gradient(120% 130% at 82% -10%, #4a32a8 0%, #231d66 42%, #10133a 100%); color: #f1efff; }
+.art { --a1: #ffc857; --a2: #b9a5ff; --a3: #7be0d6; --a4: #ff9ec4; }
+.art-glow { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--a1) 65%, transparent)); }
+
+@keyframes burst { from { transform: rotate(var(--r)) translateY(0) scale(1); opacity: 1; } to { transform: rotate(var(--r)) translateY(-58px) scale(0.2); opacity: 0; } }
+.burst i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 3px; animation: burst 0.7s ease-out forwards; }
+@keyframes pop { 40% { transform: scale(1.25); } }
+.pop { animation: pop 0.3s ease-out; }
+@keyframes orbit-in { from { transform: rotate(0deg); } }
+.planet-arm { animation: orbit-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes arc-in { from { stroke-dashoffset: 1; } }
+.orbit-arc { animation: arc-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .burst { display: none; }
+}
+@media print { nav, aside, .no-print { display: none !important; } }

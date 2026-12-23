@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Personal Universe</title>
+    <meta name="description" content="Your life, your money, your curiosity. Quản lý cuộc sống, chi tiêu và khám phá kiến thức, dữ liệu nằm trên máy của bạn." />
+    <meta property="og:title" content="Personal Universe" />
+    <meta property="og:description" content="Your life, your money, your curiosity." />
+    <meta name="theme-color" content="#f2f4fb" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      // Đặt giao diện sáng/tối trước khi vẽ trang để không bị chớp màu
+      try {
+        var p = JSON.parse(localStorage.getItem('pu:prefs') || '{}')
+        var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Personal Universe cần JavaScript để hoạt động. Hãy bật JavaScript trong trình duyệt rồi tải lại trang.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
